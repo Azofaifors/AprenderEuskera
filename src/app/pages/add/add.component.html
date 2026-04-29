@@ -1,0 +1,95 @@
+<div class="add-container">
+  <div class="glass-panel form-card">
+    <div class="header-switch">
+      <div>
+        <h2>Añadir Nueva Entrada</h2>
+        <p class="subtitle">Guarda nuevo contenido para repasarlo más tarde.</p>
+      </div>
+      <div>
+        <button class="btn btn-outline btn-sm" (click)="isMassive = !isMassive">
+          {{ isMassive ? 'Cambiar a Manual' : 'Importación Masiva' }}
+        </button>
+      </div>
+    </div>
+
+    <div *ngIf="successMessage" class="alert alert-success">
+      {{ successMessage }}
+    </div>
+
+    <!-- Manual Form -->
+    <form (ngSubmit)="onSubmit()" #addForm="ngForm" *ngIf="!isMassive">
+      <div class="input-group">
+        <label class="input-label">Tipo</label>
+        <select class="input-field input-select" name="type" [(ngModel)]="type" required>
+          <option value="vocabulary">Vocabulario</option>
+          <option value="verb">Verbo</option>
+          <option value="phrase">Frase</option>
+        </select>
+      </div>
+
+      <div class="input-group">
+        <label class="input-label">Castellano</label>
+        <input 
+          type="text" 
+          class="input-field" 
+          name="castellano" 
+          [(ngModel)]="castellano" 
+          placeholder="Ej: Hola"
+          required
+        >
+      </div>
+
+      <div class="input-group">
+        <label class="input-label">Euskera</label>
+        <input 
+          type="text" 
+          class="input-field" 
+          name="euskera" 
+          [(ngModel)]="euskera" 
+          placeholder="Ej: Kaixo"
+          required
+        >
+      </div>
+
+      <div class="form-actions">
+        <button 
+          type="submit" 
+          class="btn btn-primary" 
+          [disabled]="addForm.invalid || isSaving"
+        >
+          {{ isSaving ? 'Guardando...' : 'Guardar Uno a Uno' }}
+        </button>
+      </div>
+    </form>
+
+    <!-- Massive Form -->
+    <form (ngSubmit)="onMassiveSubmit()" #massForm="ngForm" *ngIf="isMassive">
+      <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1rem;">
+        Pega un array en formato JSON con la siguiente estructura:<br>
+        <code>[&#123;"type":"vocabulary", "castellano":"Hola", "euskera":"Kaixo"&#125;]</code>
+      </p>
+      <div class="input-group">
+        <textarea 
+          class="input-field" 
+          name="massJson" 
+          [(ngModel)]="massJson" 
+          rows="10" 
+          placeholder='[
+  { "type": "vocabulary", "castellano": "Perro", "euskera": "Txakur" },
+  { "type": "verb", "castellano": "Comer", "euskera": "Jan" }
+]'
+          required
+        ></textarea>
+      </div>
+      <div class="form-actions">
+        <button 
+          type="submit" 
+          class="btn btn-secondary" 
+          [disabled]="massForm.invalid || isSaving"
+        >
+          {{ isSaving ? 'Importando...' : 'Importar Masivamente' }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

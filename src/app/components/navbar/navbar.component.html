@@ -1,0 +1,14 @@
+<nav class="navbar glass-panel">
+  <div class="nav-container container">
+    <a routerLink="/" class="brand">Euskera<span class="text-primary">&nbsp;Ikasten</span></a>
+
+    <div class="nav-links">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">Inicio</a>
+      <a routerLink="/add" routerLinkActive="active">Añadir</a>
+      <a routerLink="/learn" routerLinkActive="active" class="btn btn-primary btn-sm">Estudiar</a>
+      <a href="javascript:void(0)" (click)="exportData()" class="action-link" title="Exportar datos">⬇️</a>
+      <a href="javascript:void(0)" (click)="fileInput.click()" class="action-link" title="Importar datos">⬆️</a>
+      <input type="file" #fileInput accept=".json" style="display: none" (change)="onFileSelected($event)">
+    </div>
+  </div>
+</nav>

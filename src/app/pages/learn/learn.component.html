@@ -1,0 +1,67 @@
+<div class="learn-container">
+  
+  <div class="completion-state glass-panel" *ngIf="isDone()">
+    <div class="completion-content">
+      <h2 *ngIf="sessionCount() > 0">¡Sesión Terminada! 🎉</h2>
+      <h2 *ngIf="sessionCount() === 0">No hay tarjetas</h2>
+      
+      <p *ngIf="sessionCount() > 0">Has repasado {{ sessionCount() }} palabras/frases.</p>
+      <p *ngIf="sessionCount() === 0">Parece que aún no has añadido nada de Vocabulario, Verbos o Frases a tu aplicación. ¡Ve a la sección 'Añadir' para empezar!</p>
+      
+      <div class="actions">
+        <a routerLink="/" class="btn btn-outline" *ngIf="sessionCount() > 0">Volver al Inicio</a>
+        <button class="btn btn-primary" (click)="restart()" *ngIf="sessionCount() > 0">Repasar Más</button>
+        <a routerLink="/add" class="btn btn-primary" *ngIf="sessionCount() === 0">Añadir Entradas</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="learning-active" *ngIf="!isDone()">
+    <div class="progress-info" style="flex-wrap: wrap; gap: 0.5rem;">
+      <span style="flex: 1">Quedan: {{ remaining() }}</span>
+      <select class="input-field input-select" style="padding: 0.25rem 0.5rem; font-size: 0.8rem; background-color: var(--surface-color);" [(ngModel)]="studyMode" (change)="onStudyModeChange()">
+        <option value="random">Aleatorio (Ambas)</option>
+        <option value="showCastellano">Mostrar Castellano</option>
+        <option value="showEuskera">Mostrar Euskera</option>
+      </select>
+      <span class="badge">{{ currentEntry()?.type }}</span>
+    </div>
+
+    <div class="flashcard-scene" (click)="flipCard()">
+      <div class="flashcard" [class.is-flipped]="isFlipped">
+        
+        <!-- Front side -->
+        <div class="card-face card-front">
+          <div class="direction-hint">
+            Traducir a {{ direction === 'toCastellano' ? 'Castellano' : 'Euskera' }}
+          </div>
+          <h2 class="word">
+            {{ direction === 'toCastellano' ? currentEntry()?.euskera : currentEntry()?.castellano }}
+          </h2>
+          <div class="tap-hint">Toca para girar</div>
+        </div>
+
+        <!-- Back side -->
+        <div class="card-face card-back">
+          <div class="direction-hint">Traducción</div>
+          <h2 class="word">
+            {{ direction === 'toCastellano' ? currentEntry()?.castellano : currentEntry()?.euskera }}
+          </h2>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Action Buttons, only show when flipped -->
+    <div class="interaction-actions" [class.visible]="isFlipped">
+      <button class="btn btn-secondary action-btn" (click)="answer(false); $event.stopPropagation()">
+        Repetir luego
+      </button>
+      <button class="btn btn-primary action-btn" (click)="answer(true); $event.stopPropagation()">
+        Me la sé
+      </button>
+    </div>
+
+  </div>
+
+</div>

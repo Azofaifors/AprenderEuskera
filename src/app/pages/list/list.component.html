@@ -1,0 +1,40 @@
+<div class="list-container">
+  <header class="page-header">
+    <div class="header-content">
+      <h2>{{ typeLabels[type()] }}</h2>
+      <a routerLink="/add" class="btn btn-primary">+ Añadir</a>
+    </div>
+  </header>
+
+  <div class="glass-panel">
+    <div class="empty-state" *ngIf="entries().length === 0">
+      <p>No tienes guardado nada de esto todavía.</p>
+    </div>
+
+    <table class="data-table" *ngIf="entries().length > 0">
+      <thead>
+        <tr>
+          <th>Euskera</th>
+          <th>Castellano</th>
+          <th>Racha (Aciertos)</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let entry of entries()">
+          <td class="font-bold">{{ entry.euskera }}</td>
+          <td>{{ entry.castellano }}</td>
+          <td>
+            <div class="streak-badge" *ngIf="entry.streak > 0">🔥 {{ entry.streak }}</div>
+            <span class="text-muted" *ngIf="entry.streak === 0">-</span>
+          </td>
+          <td>
+            <button class="btn btn-icon btn-outline btn-sm delete-btn" (click)="deleteEntry(entry.id)">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"></path><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line></svg>
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

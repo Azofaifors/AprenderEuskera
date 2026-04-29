@@ -1,0 +1,40 @@
+<div class="dashboard-wrapper pattern-bg">
+  <header class="page-header">
+    <h1>Ongi Etorri! 🌟</h1>
+    <p class="subtitle">Aprende Euskera paso a paso</p>
+  </header>
+
+  <section class="stats-grid">
+    <div class="stat-card glass-panel" routerLink="/list/vocabulary">
+      <h3>Vocabulario</h3>
+      <div class="value">{{ stats().vocabulary }}</div>
+      <div class="label">palabras guardadas</div>
+    </div>
+    
+    <div class="stat-card glass-panel" routerLink="/list/verbs">
+      <h3>Verbos</h3>
+      <div class="value">{{ stats().verbs }}</div>
+      <div class="label">verbos guardados</div>
+    </div>
+    
+    <div class="stat-card glass-panel" routerLink="/list/phrases">
+      <h3>Frases</h3>
+      <div class="value">{{ stats().phrases }}</div>
+      <div class="label">expresiones guardadas</div>
+    </div>
+  </section>
+
+  <section class="action-section">
+    <div class="study-card glass-panel highlight">
+      <div class="study-info">
+        <h2>Sesión de Estudio</h2>
+        <p>Tienes <strong>{{ stats().due }}</strong> tarjetas listas para repasar.</p>
+      </div>
+      <div class="study-actions">
+        <a routerLink="/learn" class="btn btn-primary btn-large">
+           Empezar a Estudiar
+        </a>
+      </div>
+    </div>
+  </section>
+</div>
